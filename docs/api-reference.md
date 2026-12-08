@@ -45,12 +45,50 @@ Exemplo de corpo:
 
 O formato de resposta segue o contrato Chat Completions compatível com OpenAI. Campos opcionais e parâmetros aceites podem variar de acordo com a versão do gateway e o provider de destino.
 
+### Entrada de áudio — Atlas-Omni
+
+A entrada de áudio foi validada no alias `atlas-lfm3-omni-2b` através de `POST /v1/chat/completions`, incluindo encaminhamento pelo LiteLLM. O conteúdo da mensagem usa partes tipadas `text` e `input_audio`.
+
+Exemplo com um ficheiro WAV codificado em Base64:
+
+```json
+{
+  "model": "atlas-lfm3-omni-2b",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {"type": "text", "text": "Transcreve o que ouves."},
+        {
+          "type": "input_audio",
+          "input_audio": {
+            "data": "BASE64_WAV_DATA",
+            "format": "wav"
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+A resposta do ensaio foi texto. A entrada de áudio foi comprovada apenas para Atlas-Omni; não assuma suporte equivalente nos restantes aliases. O primeiro ensaio usou fala sintética gerada pelo próprio modelo e não substitui a validação com gravações humanas.
+
+### Geração de áudio
+
+A geração de fala foi comprovada no endpoint interno `POST /tts` do llama.cpp. Este endpoint **não faz parte do contrato público da Atlas Infrastructure API** nesta versão. Não o invoque diretamente a partir de aplicações clientes nem exponha a chave interna do runtime.
+
+A exposição pública de geração de áudio e a conversação WebSocket em tempo real permanecem pendentes de implementação e validação no gateway.
+
 ## Parâmetros
 
 | Campo | Tipo | Descrição |
 |---|---|---|
 | `model` | string | Alias Atlas autorizado na Virtual Key. |
 | `messages` | array | Mensagens de chat no formato compatível com OpenAI. |
+| `messages[].content` | string ou array | Texto ou partes multimodais tipadas, quando suportadas pelo modelo. |
+| `input_audio.data` | string | Áudio codificado em Base64. |
+| `input_audio.format` | string | Formato do áudio; WAV foi validado neste ensaio. |
 
 Outros parâmetros compatíveis com a API podem ser encaminhados pelo gateway, mas a aceitação e semântica dependem do modelo/provider. Não assuma suporte sem teste.
 
