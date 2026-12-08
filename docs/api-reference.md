@@ -45,11 +45,11 @@ Exemplo de corpo:
 
 O formato de resposta segue o contrato Chat Completions compatível com OpenAI. Campos opcionais e parâmetros aceites podem variar de acordo com a versão do gateway e o provider de destino.
 
-### Entrada de áudio — Atlas-Omni
+### Entrada de áudio — Atlas-Omni (validação interna)
 
-A entrada de áudio foi validada no alias `atlas-lfm3-omni-2b` através de `POST /v1/chat/completions`, incluindo encaminhamento pelo LiteLLM. O conteúdo da mensagem usa partes tipadas `text` e `input_audio`.
+A entrada de áudio foi validada no alias `atlas-lfm3-omni-2b` através de `POST /v1/chat/completions`, incluindo encaminhamento pelo serviço LiteLLM interno. **A rota pública Caddy + LiteLLM com Virtual Key de aplicação ainda não foi validada para este payload multimodal.**
 
-Exemplo com um ficheiro WAV codificado em Base64:
+Exemplo de corpo usado no ensaio interno, com um ficheiro WAV codificado em Base64:
 
 ```json
 {
@@ -72,7 +72,7 @@ Exemplo com um ficheiro WAV codificado em Base64:
 }
 ```
 
-A resposta do ensaio foi texto. A entrada de áudio foi comprovada apenas para Atlas-Omni; não assuma suporte equivalente nos restantes aliases. O primeiro ensaio usou fala sintética gerada pelo próprio modelo e não substitui a validação com gravações humanas.
+O teste interno devolveu texto em resposta ao áudio. A entrada de áudio foi comprovada apenas para Atlas-Omni; não assuma suporte equivalente nos restantes aliases. O primeiro ensaio usou fala sintética gerada pelo próprio modelo e não substitui a validação com gravações humanas.
 
 ### Geração de áudio
 
@@ -88,7 +88,7 @@ A exposição pública de geração de áudio e a conversação WebSocket em tem
 | `messages` | array | Mensagens de chat no formato compatível com OpenAI. |
 | `messages[].content` | string ou array | Texto ou partes multimodais tipadas, quando suportadas pelo modelo. |
 | `input_audio.data` | string | Áudio codificado em Base64. |
-| `input_audio.format` | string | Formato do áudio; WAV foi validado neste ensaio. |
+| `input_audio.format` | string | Formato do áudio; WAV foi validado no ensaio interno. |
 
 Outros parâmetros compatíveis com a API podem ser encaminhados pelo gateway, mas a aceitação e semântica dependem do modelo/provider. Não assuma suporte sem teste.
 
