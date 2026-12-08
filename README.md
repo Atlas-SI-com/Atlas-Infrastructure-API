@@ -17,6 +17,8 @@ A Atlas Infrastructure API é a camada central de inferência da Atlas-SI. Expõ
 - API de chat compatível com o formato OpenAI, através de LiteLLM.
 - Catálogo de aliases Atlas que desacopla as aplicações dos identificadores dos fornecedores.
 - Atlas-Omni, modelo próprio servido em infraestrutura Atlas.
+- Entrada de áudio multimodal validada para o alias `atlas-lfm3-omni-2b`.
+- Geração de fala validada no endpoint interno llama.cpp; ainda não publicada como rota de áudio na API externa.
 - Modelos externos através de integrações NVIDIA NIM, OpenRouter, Groq e Gemini.
 - Virtual Keys para autenticação e controlo de acesso por aplicação.
 
@@ -109,6 +111,7 @@ console.log(response.choices[0].message.content);
 - [Autenticação e Virtual Keys](docs/authentication.md)
 - [Catálogo de modelos](docs/models-catalog.md)
 - [API reference](docs/api-reference.md)
+- [Capacidades de voz do Atlas-Omni](docs/voice-capabilities.md)
 - [Integração Python](docs/integrations/python.md)
 - [Integração JavaScript / TypeScript](docs/integrations/javascript-typescript.md)
 - [Integração cURL](docs/integrations/curl.md)
